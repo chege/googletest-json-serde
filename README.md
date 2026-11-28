@@ -1,40 +1,7 @@
 ![Logo](https://raw.githubusercontent.com/chege/googletest-json-serde/main/assets/logo.svg)
 
-<div align="center">
-  <h3>
-    <a href="#overview">Overview</a>
-    <span> | </span>
-    <a href="#installation">Installation</a>
-    <span> | </span>
-    <a href="#prerequisites">Prerequisites</a>
-    <span> | </span>
-    <a href="#first-assertion">First Assertion</a>
-    <span> | </span>
-    <a href="#after-first-success">After First Success</a>
-    <span> | </span>
-    <a href="#usage">Usage</a>
-    <span> | </span>
-    <a href="#matcher-selection-guide">Matcher Selection Guide</a>
-    <span> | </span>
-    <a href="#features">Features</a>
-    <span> | </span>
-    <a href="#more-examples">More Examples</a>
-    <span> | </span>
-    <a href="#runnable-examples">Runnable Examples</a>
-    <span> | </span>
-    <a href="#documentation">Documentation</a>
-    <span> | </span>
-    <a href="#troubleshooting">Troubleshooting</a>
-    <span> | </span>
-    <a href="#contributing">Contributing</a>
-    <span> | </span>
-    <a href="#license">License</a>
-  </h3>
-</div>
-
 <p align="center"><em>
-A set of matcher macros for ergonomic JSON testing with <a href="https://docs.rs/googletest/">googletest-rust</a>.<br><br>
-These tiny, focused matchers make it effortless to assert on <code>serde_json::Value</code> in Rust tests.
+JSON matchers for testing <code>serde_json::Value</code> with <a href="https://docs.rs/googletest/">googletest-rust</a>, without manually extracting and checking each field.
 </em></p>
 
 <p align="center">
@@ -44,12 +11,43 @@ These tiny, focused matchers make it effortless to assert on <code>serde_json::V
   <a href="https://github.com/chege/googletest-json-serde/blob/main/LICENSE-MIT"><img src="https://img.shields.io/crates/l/googletest-json-serde" alt="License"></a>
 </p>
 
+```rust
+use googletest::prelude::*;
+use googletest_json_serde::json as j;
+use serde_json::json;
+
+assert_that!(
+    json!({"name": "Nandor", "age": 758, "city": "Staten Island"}),
+    j::pat!({"name": starts_with("Nan"), "age": gt(700), ..})
+);
+```
+
+```bash
+cargo add googletest googletest-json-serde serde_json --dev
+```
+
+<p align="center">
+    <a href="#overview">Overview</a>
+    <span> | </span>
+    <a href="#getting-started">Getting Started</a>
+    <span> | </span>
+    <a href="#usage">Usage</a>
+    <span> | </span>
+    <a href="#documentation">Documentation</a>
+    <span> | </span>
+    <a href="#contributing">Contributing</a>
+    <span> | </span>
+    <a href="#license">License</a>
+</p>
+
 ## Overview
 
-googletest-json-serde adds focused matcher macros for JSON so your Rust tests read like intent, not plumbing. It handles
-heterogeneous arrays, deep object patterns, path checks, and produces readable failure messages with path context.
+It supports heterogeneous arrays, nested object patterns, and path checks, with
+readable failure messages that include path context.
 
-## Installation
+## Getting Started
+
+### Installation
 
 For a fresh test project, add the matcher crate and the directly-used crates from the snippets:
 
@@ -57,7 +55,7 @@ For a fresh test project, add the matcher crate and the directly-used crates fro
 cargo add googletest googletest-json-serde serde_json --dev
 ```
 
-## Prerequisites
+### Prerequisites
 
 - Consumer MSRV: Rust `1.89.0` or newer (`rust-version` in `Cargo.toml`)
 - Default contributor toolchain: Rust `1.93.1` (`rust-toolchain.toml`) for reproducible `clippy`/`rustfmt` diagnostics
@@ -66,7 +64,7 @@ cargo add googletest googletest-json-serde serde_json --dev
 - Cargo with `cargo add` support
 - A Rust project where you run tests (for consumer quickstart)
 
-## First Assertion
+### First Assertion
 
 Use this assertion body in any test function in your own project:
 
@@ -91,7 +89,7 @@ To run repository-owned runnable examples, execute from this repository root:
 cargo run --example quickstart
 ```
 
-## After First Success
+### After First Success
 
 1. Use the [Matcher Selection Guide](#matcher-selection-guide) to choose the right matcher family.
 2. Run the other examples:
@@ -99,6 +97,8 @@ cargo run --example quickstart
 3. Expand assertions from a single field to full object/array shape checks with `j::pat!`.
 
 ## Usage
+
+[Matcher Selection Guide](#matcher-selection-guide) | [Features](#features) | [More Examples](#more-examples) | [Runnable Examples](#runnable-examples)
 
 ```rust
 use googletest::prelude::*;
@@ -131,7 +131,7 @@ assert_that!(
 );
 ```
 
-## Matcher Selection Guide
+### Matcher Selection Guide
 
 Use this as a quick decision table while writing assertions:
 
@@ -151,7 +151,7 @@ Use this as a quick decision table while writing assertions:
 | Type-safe bridge to native matchers | `j::as_string(...)`, `j::as_i64(...)`, ... |
 | Field can be missing/null/or matched | `j::optional!(...)` |
 
-## Features
+### Features
 
 - Object patterns:
   - `j::matches_pattern!` / `j::pat!` (strict or relaxed)
@@ -177,9 +177,9 @@ Use this as a quick decision table while writing assertions:
   - `j::optional!`
 - Clear diagnostics that point to the failing path or element.
 
-## More Examples
+### More Examples
 
-### Primitives
+#### Primitives
 
 ```rust
 use googletest::prelude::*;
@@ -195,7 +195,7 @@ assert_that!(json!(7.0),        j::is_whole_number());
 assert_that!(json!(7.25),       j::is_fractional_number());
 ```
 
-### Adapters (Bridge to native matchers)
+#### Adapters (Bridge to native matchers)
 
 ```rust
 use googletest::prelude::*;
@@ -208,7 +208,7 @@ assert_that!(json!(std::f64::consts::PI), j::as_f64(near(std::f64::consts::PI, 0
 assert_that!(json!([1, 2, 3]), j::as_array(contains(j::as_i64(eq(2)))));
 ```
 
-### Object keys and values
+#### Object keys and values
 
 Apply a native googletest matcher to every key in a JSON object, or a JSON-aware matcher to every value:
 
@@ -228,7 +228,7 @@ assert_that!(
 );
 ```
 
-### Path value matching
+#### Path value matching
 
 ```rust
 use googletest::prelude::*;
@@ -247,7 +247,7 @@ assert_that!(json!([{"id": 7}]), j::has_path_with!("0.id", 7));
 canonical decimal notation (`0`, `1`, `10`, ...), without a leading `+` or
 leading zeroes (except for `0` itself). Object keys such as `"00"` remain valid.
 
-### Predicates
+#### Predicates
 
 ```rust
 use googletest::prelude::*;
@@ -258,7 +258,7 @@ assert_that!(json!(42), j::predicate(|v| v.as_i64().map_or(false, |n| n > 0)));
 assert_that!(json!("Energy vampire"), j::predicate(|v| v.as_str().map_or(false, |s| s.contains("Energy"))));
 ```
 
-### Objects
+#### Objects
 
 ```rust
 use googletest::prelude::*;
@@ -276,7 +276,7 @@ assert_that!(
 );
 ```
 
-### Arrays
+#### Arrays
 
 In array matcher macros, an inner array is one expected JSON array value:
 `j::elements_are![[1, 2]]` matches `json!([[1, 2]])`. To specify two
@@ -357,7 +357,7 @@ assert_that!(
 assert_that!(json!([1]), j::superset_of![1, 1]);
 ```
 
-### Combined Example
+#### Combined Example
 
 ```rust
 use googletest::prelude::*;
@@ -384,7 +384,7 @@ assert_that!(
 );
 ```
 
-## Runnable Examples
+### Runnable Examples
 
 All files in `examples/` are runnable binaries with a standard `fn main()` entry point.
 Run these from this repository checkout:
@@ -402,7 +402,7 @@ cargo run --example arrays_unordered
 - Runnable examples: `examples/quickstart.rs`, `examples/path_matchers.rs`, `examples/arrays_unordered.rs`.
 - Additional repo-only usage patterns live in `tests/` and `sanity/tests/sanity_test.rs`.
 
-## Troubleshooting
+### Troubleshooting
 
 - `use of unresolved module or unlinked crate 'googletest'`:
   add missing dev dependencies:
