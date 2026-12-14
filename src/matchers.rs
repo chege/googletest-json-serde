@@ -251,5 +251,7 @@ pub mod __internal_unstable_do_not_depend_on_these {
     pub use super::set_matcher::internal::{JsonSetMatcher, Relation as JsonSetRelation};
     pub use super::unordered_elements_are_matcher::internal::JsonUnorderedElementsAreMatcher;
     pub use crate::matcher_support::match_matrix::internal::Requirements;
+    pub use googletest::matchers::eq;
     pub use serde_json::{Value as JsonValue, json};
+    pub use std::vec::Vec;
 }

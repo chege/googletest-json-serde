@@ -26,7 +26,7 @@ macro_rules! __json_len {
     ($lit:literal) => {{
         $crate::matchers::__internal_unstable_do_not_depend_on_these::JsonLenMatcher::new(
             $crate::matchers::__internal_unstable_do_not_depend_on_these::IntoJsonMatcher::into_json_matcher(
-                googletest::matchers::eq($lit)
+                $crate::matchers::__internal_unstable_do_not_depend_on_these::eq($lit)
             ),
         )
     }};
