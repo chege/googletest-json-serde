@@ -7,6 +7,6 @@ publish = false
 [workspace]
 
 [dependencies]
-gt = { package = "googletest", version = "0.14.3" }
+gt = { package = "googletest", version = "0.14.4" }
 jserde = { package = "googletest-json-serde", path = "../.." }
-sj = { package = "serde_json", version = "1.0.150" }
+sj = { package = "serde_json", version = "1.0.157" }

@@ -58,7 +58,7 @@ cargo add googletest googletest-json-serde serde_json --dev
 ### Prerequisites
 
 - Consumer MSRV: Rust `1.89.0` or newer (`rust-version` in `Cargo.toml`)
-- Default contributor toolchain: Rust `1.93.1` (`rust-toolchain.toml`) for reproducible `clippy`/`rustfmt` diagnostics
+- Default contributor toolchain: Rust `1.99.0` (`rust-toolchain.toml`) for reproducible `clippy`/`rustfmt` diagnostics
 - Rationale: we pin a newer dev toolchain for consistent local/CI lint output while keeping crate compatibility at MSRV
 - To verify MSRV locally: `rustup toolchain install 1.89.0` then `task msrv`
 - Cargo with `cargo add` support

@@ -3,6 +3,8 @@
 We’re excited to welcome your patches and contributions! Just a handful of tiny guidelines stand between you and
 everlasting fame.
 
+Contributor hooks and commit linting require Node.js 22.12 or newer.
+
 ## Commit Message Guidelines
 
 This project follows the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.
