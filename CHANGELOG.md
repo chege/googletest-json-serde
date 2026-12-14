@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [0.6.1](https://github.com/chege/googletest-json-serde/compare/v0.6.0...v0.6.1) - 2026-12-14
+
+[View diff on diff.rs](https://diff.rs/googletest-json-serde/0.6.0/googletest-json-serde/0.6.1/Cargo.toml)
+
+### <!-- 1 -->🐛 Bug Fixes
+
+
+- make exported macros hygienic
+
+- batch more matcher macro inputs
+
+- reduce array literal macro recursion
+
+
+### <!-- 3 -->📚 Documentation
+
+
+- improve README introduction and navigation
+
+
+
 ## [0.6.0](https://github.com/chege/googletest-json-serde/compare/v0.5.3...v0.6.0) - 2026-11-14
 
 [View diff on diff.rs](https://diff.rs/googletest-json-serde/0.5.3/googletest-json-serde/0.6.0/Cargo.toml)
