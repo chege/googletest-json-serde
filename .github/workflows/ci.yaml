@@ -194,6 +194,11 @@ jobs:
         env:
           RUSTFLAGS: -D warnings
         run: cargo test --all-features -- --nocapture
+      - name: Test macro hygiene as a downstream crate
+        env:
+          CARGO_TARGET_DIR: target/macro-hygiene
+          RUSTFLAGS: -D warnings
+        run: cargo test --manifest-path tests/macro_hygiene_fixture/Cargo.toml
 
   pr-gate:
     name: pr-gate

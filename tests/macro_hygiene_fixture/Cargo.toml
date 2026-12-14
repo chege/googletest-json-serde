@@ -1,0 +1,12 @@
+[package]
+name = "macro-hygiene-fixture"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+gt = { package = "googletest", version = "0.14.3" }
+jserde = { package = "googletest-json-serde", path = "../.." }
+sj = { package = "serde_json", version = "1.0.150" }

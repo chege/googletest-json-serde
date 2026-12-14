@@ -123,7 +123,7 @@ macro_rules! __json_matches_pattern {
     }};
     // Entry point: build the field list and parse the pattern tokens.
     ({ $($tokens:tt)* }) => {{
-        let mut fields = Vec::new();
+        let mut fields = $crate::matchers::__internal_unstable_do_not_depend_on_these::Vec::new();
         let mut strict = true;
         $crate::__json_matches_pattern!(@parse fields strict; $($tokens)*);
         $crate::matchers::__internal_unstable_do_not_depend_on_these::JsonObjectMatcher::new(

@@ -1,4 +1,5 @@
 /target
+/tests/macro_hygiene_fixture/Cargo.lock
 .idea/
 **/.DS_Store
 node_modules/
