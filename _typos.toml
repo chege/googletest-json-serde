@@ -1,0 +1,6 @@
+[files]
+extend-exclude = [
+    "target/**",
+    "node_modules/**",
+    "lcov.info",
+]
