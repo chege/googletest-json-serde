@@ -6,9 +6,9 @@
 /// # use googletest::prelude::*;
 /// # use googletest_json_serde::json as j;
 /// # use serde_json::json;
-/// verify_that!(json!(["a", "b", "c"]), j::len!(3));
-/// verify_that!(json!(["a", "b", "c"]), j::len!(ge(2)));
-/// verify_that!(json!(["a", "b", "c"]), j::len!(json!(3)));
+/// assert_that!(json!(["a", "b", "c"]), j::len!(3));
+/// assert_that!(json!(["a", "b", "c"]), j::len!(ge(2)));
+/// assert_that!(json!(["a", "b", "c"]), j::len!(json!(3)));
 /// assert_that!(json!(["a"]), not(j::len!(2)));
 /// ```
 ///
