@@ -132,3 +132,14 @@ fn each_is_number_explains_non_array_type() -> Result<()> {
         err(displays_as(contains_substring("which is a JSON null")))
     )
 }
+
+#[test]
+fn negated_each_is_string_explains_matching_elements() -> Result<()> {
+    let result = verify_that!(json!(["a"]), not(j::each_is_string()));
+    verify_that!(
+        result,
+        err(displays_as(contains_substring(
+            "which is a JSON array whose elements are all of type JSON string"
+        )))
+    )
+}
