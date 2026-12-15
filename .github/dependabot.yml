@@ -7,6 +7,8 @@ updates:
     # How often to check for updates
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     # Limit number of open Dependabot PRs
     open-pull-requests-limit: 10
     # Branch Dependabot targets for updates
@@ -37,6 +39,8 @@ updates:
     directory: "/sanity"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     target-branch: "main"
     commit-message:
@@ -62,6 +66,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     target-branch: "main"
     commit-message:
@@ -82,6 +88,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 1
     target-branch: "main"
     commit-message:
