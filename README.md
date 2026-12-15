@@ -148,6 +148,7 @@ Use this as a quick decision table while writing assertions:
 | Value at a specific path | `j::has_path_with!("path.to.value", ...)` |
 | Required path presence | `j::has_paths(&[ ... ])` |
 | Exact path set (no extras/missing) | `j::has_only_paths(&[ ... ])` |
+| JSON Pointer lookup or location sets | `j::has_pointer_with!(...)`, `j::has_pointers(...)`, `j::has_only_pointers(...)` |
 | Type-safe bridge to native matchers | `j::as_string(...)`, `j::as_i64(...)`, ... |
 | Field can be missing/null/or matched | `j::optional!(...)` |
 
@@ -171,6 +172,7 @@ Use this as a quick decision table while writing assertions:
   - `j::primitive!`, `j::is_number/integer/fractional_number/whole_number/string/boolean`, `j::is_true/false`, `j::is_null`, `j::is_not_null`, `j::is_empty_string/non_empty_string`, `j::is_empty_array/object`, `j::is_non_empty_array/object`
 - Paths and shape:
   - `j::has_paths`, `j::has_only_paths`, `j::has_path_with!`
+  - JSON Pointer: `j::has_pointer_with!`, `j::has_pointers`, `j::has_only_pointers`
 - Adapters (bridge to native matchers):
   - `j::as_string`, `j::as_bool`, `j::as_i64` (and other number types), `j::as_array`, `j::as_object`
 - Optional fields:
@@ -246,6 +248,27 @@ assert_that!(json!([{"id": 7}]), j::has_path_with!("0.id", 7));
 `j::has_path_with!` traverses root arrays as well as objects. Array indices use
 canonical decimal notation (`0`, `1`, `10`, ...), without a leading `+` or
 leading zeroes (except for `0` itself). Object keys such as `"00"` remain valid.
+
+#### JSON Pointer matching
+
+Use RFC 6901 JSON Pointers when keys contain `/`, `~`, or empty strings:
+
+```rust
+use googletest::prelude::*;
+use googletest_json_serde::json as j;
+use serde_json::json;
+
+let value = json!({"": {"a/b": {"~": 7}}});
+assert_that!(value, j::has_pointer_with!("//a~1b/~0", 7));
+assert_that!(value, j::has_pointers(&["/", "//a~1b"]));
+assert_that!(value, j::has_only_pointers(&["", "/", "//a~1b", "//a~1b/~0"]));
+```
+
+The empty pointer `""` addresses the root, while `/` addresses an empty object
+key. Escape `/` as `~1` and `~` as `~0`. Pointer sets include the root and all
+intermediate and leaf locations; `has_pointers` allows extra locations, while
+`has_only_pointers` requires an exact set. Invalid pointers and missing
+locations do not match.
 
 #### Predicates
 
