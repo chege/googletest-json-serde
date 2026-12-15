@@ -7,6 +7,7 @@ mod len_matcher;
 mod matches_pattern_matcher;
 mod optional_matcher;
 mod path_matcher;
+mod pointer_matcher;
 mod primitive_matcher;
 mod set_matcher;
 mod unordered_elements_are_matcher;
@@ -217,15 +218,16 @@ pub use each_is_matcher::{
     each_is_array, each_is_boolean, each_is_null, each_is_number, each_is_object, each_is_string,
 };
 pub use path_matcher::{has_only_paths, has_paths};
+pub use pointer_matcher::{has_only_pointers, has_pointers};
 
 #[allow(deprecated)]
 #[doc(inline)]
 pub use crate::{
     __json_contains_each as contains_each, __json_each as each,
     __json_elements_are as elements_are, __json_has_path_with as has_path_with,
-    __json_is_contained_in as is_contained_in, __json_len as len, __json_matches_pattern as pat,
-    __json_matches_pattern as matches_pattern, __json_optional as optional,
-    __json_primitive as primitive, __json_subset_of as subset_of,
+    __json_has_pointer_with as has_pointer_with, __json_is_contained_in as is_contained_in,
+    __json_len as len, __json_matches_pattern as pat, __json_matches_pattern as matches_pattern,
+    __json_optional as optional, __json_primitive as primitive, __json_subset_of as subset_of,
     __json_superset_of as superset_of, __json_unordered_elements_are as unordered_elements_are,
     __json_value as value,
 };
@@ -247,6 +249,7 @@ pub mod __internal_unstable_do_not_depend_on_these {
     pub use super::matches_pattern_matcher::internal::JsonObjectMatcher;
     pub use super::optional_matcher::internal::JsonOptionalMatcher;
     pub use super::path_matcher::internal::JsonPathWithMatcher;
+    pub use super::pointer_matcher::internal::JsonPointerWithMatcher;
     pub use super::primitive_matcher::internal::JsonPrimitiveMatcher;
     pub use super::set_matcher::internal::{JsonSetMatcher, Relation as JsonSetRelation};
     pub use super::unordered_elements_are_matcher::internal::JsonUnorderedElementsAreMatcher;
