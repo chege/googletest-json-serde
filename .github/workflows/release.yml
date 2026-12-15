@@ -9,6 +9,7 @@ jobs:
   release:
     name: Tag, Publish Crate, and Create GitHub Release
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     if: ${{ github.repository_owner == 'chege' }}
     environment: release
     concurrency:
@@ -30,7 +31,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: stable
       # Generating a GitHub token, so that PRs and tags created by

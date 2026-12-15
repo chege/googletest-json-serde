@@ -25,7 +25,7 @@ pub mod internal {
     /// The requirements of the mapping between matchers and actual values by
     /// which [`UnorderedElementsAre`] is deemed to match its input.
     ///
-    /// **For internal use only. API stablility is not guaranteed!**
+    /// **For internal use only. API stability is not guaranteed!**
     #[doc(hidden)]
     #[derive(Clone, Copy)]
     pub enum Requirements {
