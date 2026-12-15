@@ -416,6 +416,17 @@ fn pat_with_each_embedded_pat_unmatches() -> Result<()> {
 }
 
 #[test]
+fn negated_each_expects_at_least_one_element_not_to_match() -> Result<()> {
+    let result = verify_that!(json!([1, 1]), not(j::each!(1)));
+    verify_that!(
+        result,
+        err(displays_as(contains_substring(
+            "JSON array where at least one element isn't equal to Number(1)"
+        )))
+    )
+}
+
+#[test]
 fn pat_with_contains_each_embedded_pat_matches() -> Result<()> {
     let value = json!({
         "items": [

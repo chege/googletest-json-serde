@@ -166,3 +166,14 @@ fn has_path_with_not_describe_no_match() -> Result<()> {
         )))
     )
 }
+
+#[test]
+fn has_path_with_negation_explains_matching_value() -> Result<()> {
+    let result = verify_that!(json!({"x": 1}), not(j::has_path_with!("x", 1)));
+    verify_that!(
+        result,
+        err(displays_as(contains_substring(
+            "which is equal to Number(1)"
+        )))
+    )
+}

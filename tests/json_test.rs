@@ -270,6 +270,17 @@ fn is_integer_fails_and_includes_full_message_for_non_number() -> Result<()> {
 }
 
 #[test]
+fn negated_is_integer_explains_matching_number() -> Result<()> {
+    let result = verify_that!(json!(42), not(j::is_integer()));
+    verify_that!(
+        result,
+        err(displays_as(contains_substring(
+            "which is an integer JSON number"
+        )))
+    )
+}
+
+#[test]
 fn is_whole_number_matches_integer_and_float_with_zero_fraction() -> Result<()> {
     verify_that!(json!(123), j::is_whole_number())?;
     verify_that!(json!(123.0), j::is_whole_number())

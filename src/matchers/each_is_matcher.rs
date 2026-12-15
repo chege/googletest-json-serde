@@ -38,7 +38,16 @@ fn build_each_is_type(
                     idx
                 ))
             })
-            .unwrap_or_else(|| Description::new().text("which is an empty JSON array")),
+            .unwrap_or_else(|| {
+                if a.is_empty() {
+                    Description::new().text("which is an empty JSON array")
+                } else {
+                    Description::new().text(format!(
+                        "which is a JSON array whose elements are all of type {}",
+                        kind
+                    ))
+                }
+            }),
         _ => __internal_unstable_do_not_depend_on_these::describe_json_type(v),
     })
 }

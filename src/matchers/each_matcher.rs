@@ -82,7 +82,7 @@ pub mod internal {
                 )
                 .into(),
                 MatcherResult::NoMatch => format!(
-                    "JSON array where each element {}",
+                    "JSON array where at least one element {}",
                     self.inner.describe(MatcherResult::NoMatch)
                 )
                 .into(),

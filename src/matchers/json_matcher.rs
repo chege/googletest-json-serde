@@ -200,12 +200,12 @@ pub fn is_integer() -> JsonPredicateMatcher<impl Fn(&Value) -> bool, &'static st
         "an integer JSON number",
         "which is not an integer JSON number",
     )
-    .with_explain_fn(|v| {
-        if matches!(v, Value::Number(_)) {
-            Description::new().text("which is a non-integer JSON number")
-        } else {
-            __internal_unstable_do_not_depend_on_these::describe_json_type(v)
+    .with_explain_fn(|v| match v {
+        Value::Number(n) if n.is_i64() || n.is_u64() => {
+            Description::new().text("which is an integer JSON number")
         }
+        Value::Number(_) => Description::new().text("which is a non-integer JSON number"),
+        _ => __internal_unstable_do_not_depend_on_these::describe_json_type(v),
     })
 }
 
@@ -680,9 +680,12 @@ pub mod internal {
             }
         }
 
-        fn explain_match(&self, _actual: &Value) -> Description {
-            // Framework prints the actual value already. Provide the expected.
-            format!("which isn't equal to {:?}", self.expected).into()
+        fn explain_match(&self, actual: &Value) -> Description {
+            if actual == &self.expected {
+                format!("which is equal to {:?}", self.expected).into()
+            } else {
+                format!("which isn't equal to {:?}", self.expected).into()
+            }
         }
     }
 
