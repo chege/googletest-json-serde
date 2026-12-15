@@ -42,6 +42,18 @@ fn each_matches_all_elements() -> Result<()> {
 }
 
 #[test]
+fn each_matches_all_elements_with_path_matchers() -> Result<()> {
+    verify_that!(
+        json!([{"user": {"id": 1}}, {"user": {"id": 2}}]),
+        j::each!(j::has_path_with!("user.id", gt(0)))
+    )?;
+    verify_that!(
+        json!([{"user": {"id": 1}}, {"user": {"id": 0}}]),
+        not(j::each!(j::has_path_with!("user.id", gt(0))))
+    )
+}
+
+#[test]
 fn each_unmatches_when_any_element_fails() -> Result<()> {
     verify_that!(json!([1, -2, 3]), not(j::each!(gt(0))))
 }

@@ -296,4 +296,6 @@ pub mod internal {
             self.matcher.explain_match(leaf)
         }
     }
+
+    impl JsonMatcher for JsonPathWithMatcher {}
 }
