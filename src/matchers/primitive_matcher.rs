@@ -6,8 +6,8 @@
 //! # use googletest_json_serde::json as j;
 //! # use serde_json::json;
 //! let data = json!({"small": 12i8, "large": 65000u16});
-//! verify_that!(data["small"], j::primitive!(eq(12i8)));
-//! verify_that!(data["large"], j::primitive!(ge(65000u16)));
+//! assert_that!(data["small"], j::primitive!(eq(12i8)));
+//! assert_that!(data["large"], j::primitive!(ge(65000u16)));
 //! ```
 
 /// Matches a JSON string, number, or boolean against the given matcher.
@@ -19,8 +19,8 @@
 /// # use googletest_json_serde::json as j;
 /// # use serde_json::json;
 /// let data = json!({"active": true, "count": 3});
-/// verify_that!(data["active"], j::value!(eq(true)));
-/// verify_that!(data["count"], j::value!(ge(0)));
+/// assert_that!(data["active"], j::value!(eq(true)));
+/// assert_that!(data["count"], j::value!(ge(0)));
 /// ```
 ///
 /// # Errors
@@ -44,10 +44,10 @@ macro_rules! __json_value {
 /// # use googletest_json_serde::json as j;
 /// # use serde_json::json;
 /// let data = json!({"active": true, "count": 3, "small": 12i8, "limit": 65000u16});
-/// verify_that!(data["active"], j::primitive!(eq(true)));
-/// verify_that!(data["count"], j::primitive!(ge(0)));
-/// verify_that!(data["small"], j::primitive!(eq(12i8)));
-/// verify_that!(data["limit"], j::primitive!(eq(65000u16)));
+/// assert_that!(data["active"], j::primitive!(eq(true)));
+/// assert_that!(data["count"], j::primitive!(ge(0)));
+/// assert_that!(data["small"], j::primitive!(eq(12i8)));
+/// assert_that!(data["limit"], j::primitive!(eq(65000u16)));
 /// ```
 ///
 /// # Errors

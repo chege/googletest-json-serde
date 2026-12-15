@@ -22,7 +22,7 @@ use serde_json::Value;
 /// # use googletest_json_serde::json as j;
 /// # use serde_json::json;
 /// let positive = j::predicate(|v| v.as_i64().is_some_and(|n| n > 0));
-/// verify_that!(json!(42), &positive);
+/// assert_that!(json!(42), &positive);
 /// assert_that!(json!(-1), not(&positive));
 /// ```
 pub fn predicate<P>(
