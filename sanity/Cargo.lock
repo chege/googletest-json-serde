@@ -31,9 +31,9 @@ dependencies = [
 
 [[package]]
 name = "googletest-json-serde"
-version = "0.6.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77f0ae2be2a3a8e014426266e48fb71bf5836ca49164efb890ebb84880eb95f0"
+checksum = "d3d55bc2f60f87c214c06e38f1b4b8ddfa43420382b5e135166909d6040b1072"
 dependencies = [
  "googletest",
  "serde_json",
